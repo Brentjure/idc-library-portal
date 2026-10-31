@@ -17,6 +17,8 @@ export async function onRequest({ request, env }) {
   headers.set('X-Forwarded-For', request.headers.get('CF-Connecting-IP') ?? '');
   headers.set('X-Forwarded-Proto', 'https');
   headers.set('X-Forwarded-Host', url.host);
+  // Country for the session list (Users page); set by Cloudflare, never trusted from the browser.
+  headers.set('X-Client-Country', request.cf?.country ?? '');
   headers.delete('X-Proxy-Key');
   if (env.PROXY_KEY) headers.set('X-Proxy-Key', env.PROXY_KEY);
 

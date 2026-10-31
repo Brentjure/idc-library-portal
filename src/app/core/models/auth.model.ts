@@ -11,6 +11,8 @@ export interface LoginResult {
   token: string;
   expiresAt: string;
   user: AuthUser;
+  /** The portal signs out after this long without activity; the server ends the session too. */
+  idleMinutes: number;
 }
 
 /** Permission keys the desk screens check. The server checks them again on every call. */

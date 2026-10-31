@@ -6,8 +6,8 @@ import { IconComponent } from '../../../components/icon/icon.component';
 import { ToastService } from '../../../components/toast/toast.service';
 import { ApiError, errorMessage } from '../../../core/api/api-client.service';
 import { UsersApi } from '../../../core/api/users.api';
-import { InvitationLink, RoleOption, StaffUser } from '../../../core/models/user.model';
-import { formatDate, formatTime } from '../../../utils/dates';
+import { InvitationLink, RoleOption, StaffUser, UserSession } from '../../../core/models/user.model';
+import { formatDate, formatSince, formatTime } from '../../../utils/dates';
 import { plural, roleLabel } from '../../../utils/format';
 import { invitationMessage, userStatus } from '../user-directory';
 import { UserField, UserForm } from '../user.form';
@@ -70,6 +70,9 @@ export class UserDrawerComponent {
     })),
   );
   protected readonly linkExpiry = computed(() => (this.link() ? formatDate(this.link()!.expiresAt) : ''));
+  /** Where they're signed in now (edit mode, active users). */
+  protected readonly sessions = signal<UserSession[]>([]);
+  protected readonly formatSince = formatSince;
   protected readonly lockedUntilTime = computed(() => (this.user()?.lockedUntil ? formatTime(this.user()!.lockedUntil!) : ''));
   protected readonly message = computed(() => {
     const l = this.link();
@@ -85,6 +88,7 @@ export class UserDrawerComponent {
         this.confirmWithdraw.set(false);
         if (!request) return;
         if (request.mode === 'add') {
+          this.sessions.set([]);
           this.user.set(null);
           this.form.load(null, this.defaultRoleId());
           this.mode.set('add');
@@ -92,6 +96,7 @@ export class UserDrawerComponent {
           this.user.set(request.user);
           this.form.load(request.user);
           this.mode.set('edit');
+          void this.loadSessions(request.user);
         }
         this.focus('name');
       });
@@ -149,6 +154,33 @@ export class UserDrawerComponent {
       this.changed.emit();
     } catch (err) {
       this.error.set(errorMessage(err, 'Couldn’t make a new link. Please try again.'));
+    } finally {
+      this.saving.set(false);
+    }
+  }
+
+  protected async loadSessions(user: StaffUser): Promise<void> {
+    this.sessions.set([]);
+    if (user.status !== 'ACTIVE') return;
+    try {
+      const sessions = await this.usersApi.sessions(user.id);
+      if (this.user()?.id === user.id) this.sessions.set(sessions);
+    } catch {
+      // Not important enough to show an error; the list just stays empty.
+    }
+  }
+
+  protected async endSessions(): Promise<void> {
+    const user = this.user();
+    if (!user || this.saving()) return;
+    this.saving.set(true);
+    this.error.set('');
+    try {
+      const ended = await this.usersApi.endSessions(user.id);
+      this.sessions.set([]);
+      this.toast.show(ended ? `Signed ${user.name} out everywhere.` : `${user.name} wasn’t signed in anywhere.`);
+    } catch (err) {
+      this.error.set(errorMessage(err, 'Couldn’t sign them out. Please try again.'));
     } finally {
       this.saving.set(false);
     }

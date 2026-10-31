@@ -46,6 +46,9 @@ plain `https://` address.
 | `APP_LOGIN_MAX_FAILED_ATTEMPTS` | wrong passwords before an account locks (default 5) |
 | `APP_LOGIN_LOCK_MINUTES` | how long it stays locked (default 15) |
 | `APP_LOGIN_MAX_ATTEMPTS_PER_IP` | sign-in attempts per address per minute (default 10) |
+| `APP_SESSION_MAX_HOURS` | longest a sign-in lasts (default 8) |
+| `APP_SESSION_IDLE_MINUTES` | sign-out after this long without activity (default 30) |
+| `APP_SESSION_MAX_PER_USER` | devices one account can use at once (default 1: signing in elsewhere signs you out here) |
 
 Order when switching the proxy key on: set `PROXY_KEY` on Pages and redeploy the portal first, then `APP_PROXY_KEY` on
 Render. The other way round, the live portal gets 403 until it is redeployed.

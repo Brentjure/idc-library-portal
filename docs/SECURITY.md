@@ -55,13 +55,13 @@ New staff join through **Users → Invite**, which produces a link `{APP_PORTAL_
 
 | # | Gap | Risk | Fix |
 |---|---|---|---|
-| M1 | **Sessions last 12 hours, and "Keep me signed in" uses `localStorage`** | On a shared desk PC, a session survives closing the browser; a copied token works anywhere until it expires | Shorten to about 8 hours, sign out after 30 minutes of no activity, and hide "Keep me signed in" or label it "only on your own device". |
-| M2 | **Signing out doesn't revoke the token** | A token copied before sign-out keeps working until it expires | Add a `token_version` per user, checked on each request (it's already read from the database), and raised on sign-out, password change and "sign out everywhere". |
+| M1 | ~~Sessions last 12 hours, "Keep me signed in"~~ **Done (migration 015).** | — | Sign-ins last at most 8 hours and end after 30 minutes without activity (`app.security.session.max-hours`, `idle-minutes`); the portal signs out by itself at the same time and sends a keep-alive while someone is working. "Keep me signed in" is gone; the token lives in `sessionStorage` only. |
+| M2 | ~~Signing out doesn't revoke the token~~ **Done.** | — | Every sign-in is a row in `user_sessions`; the token carries its id (`sid`) and every request checks it. Sign-out, an administrator's "Sign out everywhere", disabling a user and a new password all end sessions at once. |
 | M3 | **The backend uses the database owner (`neondb_owner`)** | A backend bug or injection could drop or alter tables | Create a role with only `SELECT/INSERT/UPDATE/DELETE` on the tables and sequence use; keep the owner for migrations only. |
 | M4 | **No audit log for admin actions** | Can't tell who changed roles, deleted a book or invited someone | An `audit_events` table (who, what, when, before/after) written by the user, role, book and member services; a simple page in Settings. |
-| M5 | **Sign-ins on several devices or browsers at once aren't tracked** | See "Simultaneous sign-ins" below | See below; builds on M2. |
+| M5 | ~~Simultaneous sign-ins aren't tracked~~ **Done.** | — | One device per account (`max-per-user: 1`): signing in elsewhere ends the old session, which is told why. Admins see where someone is signed in (device, country, address, last activity) in the Users drawer. |
 
-### Simultaneous sign-ins (M5)
+### Simultaneous sign-ins (M5): the analysis behind the change
 
 **Today:** every sign-in issues its own independent token. The same account can be signed in on the desk PC, a phone
 and a second browser at the same time, and the server keeps no list of them. So:
@@ -114,6 +114,5 @@ this when inviting staff.
 1. Set `APP_PORTAL_URL` on Render (onboarding 1), restrict the Google Sheet (H3).
 2. ~~Turnstile, sign-in lockout and the proxy secret header (H1 + H2), with the start-up check for `APP_PORTAL_URL`.~~
    Built; switch on with the keys in `DEPLOY.md` ("Sign-in protection").
-3. Session hardening, revocation and session tracking (M1 + M2 + M5). They share one change: a session id in the
-   token, checked on every request.
+3. ~~Session hardening, revocation and session tracking (M1 + M2 + M5).~~ Done with server-side sessions (015).
 4. Limited database role (M3), Dependabot (L1), audit log (M4).

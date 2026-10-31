@@ -32,6 +32,19 @@ export interface StaffUserUpdate extends NewStaffUser {
   canSignIn: boolean;
 }
 
+/** Where a user is signed in now (GET /users/{id}/sessions). */
+export interface UserSession {
+  id: string;
+  /** e.g. "Chrome on Windows". */
+  device: string;
+  ip: string | null;
+  /** Two-letter code, e.g. KE. */
+  country: string | null;
+  createdAt: string;
+  lastSeenAt: string;
+  expiresAt: string;
+}
+
 /** A fresh invitation link. It can't be shown again later: sending a new one replaces it. */
 export interface InvitationLink {
   user: StaffUser;

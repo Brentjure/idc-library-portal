@@ -92,10 +92,9 @@
       @if (turnstileKey(); as key) {
         <app-turnstile [siteKey]="key" (tokenChange)="turnstileToken.set($event)" />
       }
-      <label class="flex cursor-pointer items-center gap-2.5 text-[13px] text-ink-2">
-        <input type="checkbox" class="size-[18px] accent-gold-deep" [checked]="keep()" (change)="keep.set(checked($event))" />
-        Keep me signed in on this computer
-      </label>
+      <p class="m-0 text-[12px] text-ink-3">
+        For safety you're signed out after 30 minutes without activity, and when this account signs in somewhere else.
+      </p>
       <button type="submit" class="btn btn-primary h-[46px] w-full text-[14.5px]" [disabled]="busy()">
         {{ busy() ? 'Signing in…' : 'Sign in' }}
       </button>

@@ -1,13 +1,5 @@
 import { Injectable, inject } from '@angular/core';
-import {
-  AcceptInvitation,
-  InvitationInfo,
-  InvitationLink,
-  NewStaffUser,
-  RoleOption,
-  StaffUser,
-  StaffUserUpdate,
-} from '../models/user.model';
+import { AcceptInvitation, InvitationInfo, InvitationLink, NewStaffUser, RoleOption, StaffUser, StaffUserUpdate, UserSession } from '../models/user.model';
 import { ApiClient } from './api-client.service';
 
 /** /api/v1/users, /api/v1/roles and the public /api/v1/auth/invitations */
@@ -39,6 +31,15 @@ export class UsersApi {
   }
 
   /** Only for someone who never set up their account. */
+  sessions(id: number): Promise<UserSession[]> {
+    return this.api.get(`/users/${id}/sessions`);
+  }
+
+  /** Signs them out on every device. Resolves to how many sessions ended. */
+  endSessions(id: number): Promise<number> {
+    return this.api.post(`/users/${id}/sessions/end-all`, {});
+  }
+
   /** Lets someone locked out after too many wrong passwords try again now. */
   unlock(id: number): Promise<StaffUser> {
     return this.api.post(`/users/${id}/unlock`, {});

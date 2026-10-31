@@ -5,6 +5,7 @@ import { IconComponent } from '../../components/icon/icon.component';
 import { TurnstileComponent } from '../../components/turnstile/turnstile.component';
 import { errorMessage } from '../../core/api/api-client.service';
 import { AuthService } from '../../core/auth/auth.service';
+import { sessionEndedMessage } from '../../utils/session-timing';
 
 /** Book spines drawn at the bottom of the yellow panel: [colour, height in px]. */
 const SHELF: [string, number][] = [
@@ -30,14 +31,12 @@ export class LoginPageComponent {
   /** Prefilled after setting up an account: /login?email=… */
   protected readonly email = signal(inject(ActivatedRoute).snapshot.queryParamMap.get('email') ?? '');
   protected readonly password = signal('');
-  protected readonly keep = signal(false);
   protected readonly showPassword = signal(false);
   protected readonly busy = signal(false);
   protected readonly emailError = signal('');
   protected readonly passwordError = signal('');
-  protected readonly error = signal(
-    inject(ActivatedRoute).snapshot.queryParamMap.has('expired') ? 'Your session ended. Please sign in again.' : '',
-  );
+  /** Why they're here: ?ended=replaced|idle|admin|… from the server, or ?expired for an old or broken token. */
+  protected readonly error = signal(endedMessage(inject(ActivatedRoute).snapshot.queryParamMap));
   /** Cloudflare Turnstile, when the server has it switched on. */
   protected readonly turnstileKey = signal<string | null>(null);
   protected readonly turnstileToken = signal<string | null>(null);
@@ -66,7 +65,7 @@ export class LoginPageComponent {
 
     this.busy.set(true);
     try {
-      await this.auth.signIn(email, this.password(), this.keep(), this.turnstileToken());
+      await this.auth.signIn(email, this.password(), this.turnstileToken());
       await this.router.navigate(['/']);
     } catch (err) {
       this.error.set(errorMessage(err, 'Could not sign in. Please try again.'));
@@ -82,7 +81,9 @@ export class LoginPageComponent {
     return (event.target as HTMLInputElement).value;
   }
 
-  protected checked(event: Event): boolean {
-    return (event.target as HTMLInputElement).checked;
-  }
+}
+
+function endedMessage(params: { get(name: string): string | null; has(name: string): boolean }): string {
+  if (params.has('ended')) return sessionEndedMessage(params.get('ended'));
+  return params.has('expired') ? 'Your session ended. Please sign in again.' : '';
 }

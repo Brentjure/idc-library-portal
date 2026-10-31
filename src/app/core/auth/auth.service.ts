@@ -7,12 +7,16 @@ interface Session {
   token: string;
   expiresAt: string;
   user: AuthUser;
+  idleMinutes?: number;
 }
+
+const DEFAULT_IDLE_MINUTES = 30;
 
 const STORAGE_KEY = 'idc.library.session';
 
 /**
- * Staff sign-in. The session is kept in sessionStorage, or in localStorage with "Keep me signed in".
+ * Staff sign-in. The token is kept in sessionStorage only, so closing the browser forgets it; the server also ends
+ * the session on sign-out, after the idle time, and when the same account signs in elsewhere.
  * can() only hides buttons; the server checks the same permission on every call.
  */
 @Injectable({ providedIn: 'root' })
@@ -24,6 +28,8 @@ export class AuthService {
   readonly user = computed(() => this.session()?.user ?? null);
   readonly isSignedIn = computed(() => this.session() !== null);
   readonly firstName = computed(() => this.user()?.name.split(' ')[0] ?? '');
+  /** When an API call last reached the server (ms); keeps the server-side session alive. */
+  private lastCall = Date.now();
 
   /** The bearer token, or null when signed out or expired. */
   token(): string | null {
@@ -47,21 +53,48 @@ export class AuthService {
     return this.api.get('/auth/config');
   }
 
-  async signIn(email: string, password: string, keepSignedIn: boolean, turnstileToken: string | null = null): Promise<void> {
+  async signIn(email: string, password: string, turnstileToken: string | null = null): Promise<void> {
     const result = await this.api.post<LoginResult>('/auth/login', { email, password, turnstileToken });
-    const session: Session = { token: result.token, expiresAt: result.expiresAt, user: result.user };
+    const session: Session = { token: result.token, expiresAt: result.expiresAt, user: result.user, idleMinutes: result.idleMinutes };
     clearStorage();
     try {
-      (keepSignedIn ? localStorage : sessionStorage).setItem(STORAGE_KEY, JSON.stringify(session));
+      sessionStorage.setItem(STORAGE_KEY, JSON.stringify(session));
     } catch {
       // Storage can be blocked (private mode). The session still works until the tab closes.
     }
+    this.lastCall = Date.now();
     this.session.set(session);
   }
 
-  signOut(): void {
+  /**
+   * Ends the session on the server too, so the token stops working at once.
+   * @param reason shown on the sign-in page, e.g. IDLE when the portal signed out by itself
+   */
+  signOut(reason: string | null = null): void {
+    if (this.token()) {
+      // Sent before the token is forgotten; the interceptor adds it.
+      this.api.post('/auth/logout', {}).catch(() => undefined);
+    }
     this.clear();
-    void this.router.navigate(['/login']);
+    void this.router.navigate(['/login'], reason ? { queryParams: { ended: reason.toLowerCase() } } : {});
+  }
+
+  /** Tells the server the person is still here (see SessionActivityService). */
+  keepAlive(): void {
+    this.api.get('/auth/me').catch(() => undefined);
+  }
+
+  idleMinutes(): number {
+    return this.session()?.idleMinutes ?? DEFAULT_IDLE_MINUTES;
+  }
+
+  lastServerCall(): number {
+    return this.lastCall;
+  }
+
+  /** Called by the interceptor for every API call that carried the token. */
+  noteServerCall(): void {
+    this.lastCall = Date.now();
   }
 
   /** Forgets the session without navigating, e.g. after the server answers 401. */
@@ -73,7 +106,8 @@ export class AuthService {
 
 function readStoredSession(): Session | null {
   try {
-    const raw = sessionStorage.getItem(STORAGE_KEY) ?? localStorage.getItem(STORAGE_KEY);
+    // localStorage held "Keep me signed in" sessions before; those are ignored now and cleared at sign-in.
+    const raw = sessionStorage.getItem(STORAGE_KEY);
     if (!raw) {
       return null;
     }

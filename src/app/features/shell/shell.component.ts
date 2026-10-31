@@ -1,9 +1,10 @@
-import { ChangeDetectionStrategy, Component, inject, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, DestroyRef, inject, signal } from '@angular/core';
 import { ActivatedRoute, NavigationEnd, Router, RouterOutlet } from '@angular/router';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { filter, map } from 'rxjs';
 import { ToastComponent } from '../../components/toast/toast.component';
 import { AuthService } from '../../core/auth/auth.service';
+import { SessionActivityService } from '../../core/auth/session-activity.service';
 import { BorrowDrawerComponent } from '../borrow/borrow-drawer.component';
 import { DonateDrawerComponent } from '../donate/donate-drawer.component';
 import { ExtendDrawerComponent } from '../extend/extend-drawer.component';
@@ -33,6 +34,11 @@ export class ShellComponent {
   private readonly route = inject(ActivatedRoute);
 
   protected readonly slim = signal(readSlimSetting());
+
+  constructor() {
+    // Idle sign-out and keep-alive while anyone is signed in.
+    inject(SessionActivityService).start(inject(DestroyRef));
+  }
   protected readonly mobileMenuOpen = signal(false);
 
   /** The page name shown in the top bar, from the route's data.heading. */

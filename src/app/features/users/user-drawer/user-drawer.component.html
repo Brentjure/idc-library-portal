@@ -37,6 +37,26 @@
       </div>
     }
 
+    @if (mode() === 'edit' && sessions().length) {
+      <div class="rounded-xl border border-line bg-surface-2 p-3">
+        <div class="mb-2 flex items-center justify-between gap-2">
+          <b class="text-[13px]">Signed in now</b>
+          @if (!isSelf()) {
+            <button type="button" class="btn btn-sm" [disabled]="saving()" (click)="endSessions()">Sign out everywhere</button>
+          }
+        </div>
+        <ul class="m-0 flex list-none flex-col gap-1.5 p-0">
+          @for (s of sessions(); track s.id) {
+            <li class="text-xs text-ink-2">
+              <b class="font-semibold text-ink">{{ s.device }}</b>
+              {{ s.country ? '· ' + s.country : '' }} {{ s.ip ? '· ' + s.ip : '' }}
+              <span class="block text-ink-3">Signed in {{ formatSince(s.createdAt) }} · last active {{ formatSince(s.lastSeenAt) }}</span>
+            </li>
+          }
+        </ul>
+      </div>
+    }
+
     @if (mode() === 'edit' && isInvited() && status(); as st) {
       <div class="flex flex-wrap items-center gap-2.5 rounded-xl border border-line bg-surface-2 p-3">
         <span class="pill" [class]="st.pill">{{ st.label }}</span>
