@@ -1,0 +1,92 @@
+<section class="card" aria-labelledby="reminders-heading">
+  <div class="flex flex-wrap items-start justify-between gap-3">
+    <div class="min-w-0">
+      <h2 id="reminders-heading" class="m-0 flex items-center gap-2 font-display text-base font-bold">
+        <app-icon name="phone" [size]="16" />SMS reminders
+      </h2>
+      <p class="mt-0.5 mb-0 text-[12.5px] text-ink-3">{{ schedule() }}</p>
+    </div>
+    @if (canSend() && overview(); as o) {
+      <div class="flex flex-wrap gap-2">
+        @if (o.automatic) {
+          <button type="button" class="btn btn-sm" [disabled]="busy()" (click)="toggleSkip()">
+            {{ skippingThisWeek() ? 'Undo skip' : 'Skip this Saturday' }}
+          </button>
+          <button type="button" class="btn btn-sm" [disabled]="busy()" (click)="togglePause()">{{ o.paused ? 'Resume' : 'Pause' }}</button>
+        }
+        <button type="button" class="btn btn-primary btn-sm" [disabled]="busy() || running()" (click)="openPreview()">
+          {{ running() ? 'Sending…' : 'Send reminders now' }}
+        </button>
+      </div>
+    }
+  </div>
+
+  @if (error()) {
+    <app-alert class="mt-3">{{ error() }} <button type="button" class="link" (click)="load()">Try again</button></app-alert>
+  }
+
+  @if (overview(); as o) {
+    @if (o.lastRun; as r) {
+      <div class="mt-3 flex flex-wrap items-center gap-2 text-[12.5px] text-ink-2">
+        <span class="pill" [class]="runPill(r)">{{ runLabel(r) }}</span>
+        <span>{{ runSummary(r) }}</span>
+      </div>
+    }
+    <p class="mt-1.5 mb-0 text-[11.5px] text-ink-3">Sent via {{ o.provider }}.</p>
+
+    @if (o.toCall.length) {
+      <div class="mt-3 rounded-xl border border-bad-bg bg-bad-bg/30 p-3">
+        <button type="button" class="link flex items-center gap-1.5 text-[13px] font-semibold" [attr.aria-expanded]="showCalls()" (click)="showCalls.set(!showCalls())">
+          Call these members ({{ o.toCall.length }}): reminded the most times, still not back
+        </button>
+        @if (showCalls()) {
+          <ul class="m-0 mt-2 flex list-none flex-col gap-1.5 p-0">
+            @for (c of o.toCall; track c.memberId + c.title) {
+              <li class="text-[12.5px] text-ink-2">
+                <b class="text-ink">{{ c.memberName }}</b> · {{ c.phone ? formatPhone(c.phone) : 'no phone' }}
+                <span class="block text-ink-3">“{{ c.title }}” · {{ plural(c.daysOverdue, 'day') }} late · {{ plural(c.remindersSent, 'reminder') }} sent</span>
+              </li>
+            }
+          </ul>
+        }
+      </div>
+    }
+  } @else if (!error()) {
+    <p class="mt-3 mb-0 text-[12.5px] text-ink-3">Loading…</p>
+  }
+</section>
+
+<app-confirm-dialog
+  [open]="confirmOpen()"
+  heading="Send SMS reminders now?"
+  tone="warn"
+  [confirmLabel]="confirmLabel()"
+  [cancelLabel]="confirmLabel() ? 'Cancel' : 'Close'"
+  [busy]="busy()"
+  (confirmed)="send()"
+  (cancelled)="confirmOpen.set(false)"
+>
+  @if (preview(); as p) {
+    @if (p.sms === 0) {
+      <p>Nobody to remind right now: no overdue books or books due on Sunday that weren’t reminded in the last few days.</p>
+    } @else {
+      <p>
+        <b>{{ plural(p.members, 'member') }}</b> · {{ plural(p.books, 'book') }} · {{ plural(p.sms, 'SMS', 'SMS') }}
+        (about KES {{ p.estimatedCost.toFixed(2) }}).
+      </p>
+      @if (p.balance !== null) {
+        <p>Balance: KES {{ p.balance.toFixed(2) }}.</p>
+      }
+      @if (p.overCap) {
+        <p>Only {{ p.cap }} can go out in one run; the rest wait for the next one.</p>
+      }
+    }
+    @if (p.noPhone.length) {
+      <p>Skipped, no usable phone: {{ p.noPhone.join(', ') }}.</p>
+    }
+    @if (p.optedOut.length) {
+      <p>Skipped, asked for no SMS: {{ p.optedOut.join(', ') }}.</p>
+    }
+    <p class="text-[12px] text-ink-3">Via {{ p.provider }}. Books reminded in the last few days are left out.</p>
+  }
+</app-confirm-dialog>

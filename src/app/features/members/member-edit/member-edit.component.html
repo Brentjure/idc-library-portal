@@ -60,5 +60,15 @@
     </datalist>
   </div>
 
+  @if (f.editing()) {
+    <label class="flex cursor-pointer items-start gap-2.5 text-[13px] text-ink-2">
+      <input type="checkbox" class="mt-0.5 size-[18px] flex-none accent-gold-deep" [checked]="f.smsReminders()" (change)="f.smsReminders.set(checked($event))" />
+      <span>
+        Send SMS reminders
+        <small class="block text-[11.5px] text-ink-3">For overdue books and books due on Sunday. Untick if the member asked not to get them.</small>
+      </span>
+    </label>
+  }
+
   <button type="submit" class="hidden" tabindex="-1" aria-hidden="true"></button>
 </form>

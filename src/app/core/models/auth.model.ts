@@ -23,6 +23,7 @@ export type Permission =
   | 'loans.view'
   | 'loans.renew'
   | 'loans.remind'
+  | 'reminders.send'
   | 'loans.borrow'
   | 'loans.return'
   | 'donations.record'

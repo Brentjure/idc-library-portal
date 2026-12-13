@@ -24,6 +24,10 @@
   </div>
 </section>
 
+@if (tab() === 'OVERDUE' && (auth.can('loans.remind') || auth.can('reminders.send'))) {
+  <app-reminders-panel (sent)="load(); loadSummary()" />
+}
+
 <section class="card" aria-labelledby="register-heading">
   <div class="mb-3.5 flex flex-wrap items-start justify-between gap-3">
     <div>

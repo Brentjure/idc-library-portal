@@ -103,6 +103,20 @@ Footer: summary with a due-date card, **Save & next member** (keeps the drawer o
   - **Return** (opens the return drawer prefilled)
   - **Extend** (opens the Extend drawer; also on overdue rows, also from the Return drawer and a member's details)
   - **Copy reminder** on overdue rows (polite WhatsApp/SMS text)
+- **SMS reminders panel** on the Overdue tab (needs `loans.remind` or `reminders.send`): when the Saturday run goes out,
+  how the last run went, and "Call these members". With `reminders.send`: **Send reminders now** (after a preview of
+  members, books, SMS and cost), **Pause**, **Skip this Saturday**.
+
+### SMS reminders (migration 016)
+- **When:** every Saturday 18:00 Nairobi (`app.reminders.cron`); missed runs (server down) catch up until Sunday noon;
+  one run per Saturday. Plus "Send reminders now".
+- **Who:** books overdue or due by the coming Sunday. One SMS per member, at most 160 plain characters.
+- **Left out:** books reminded in the last 3 days (SMS or copied reminder), members who opted out (Members → edit →
+  "Send SMS reminders"), members without a Kenyan mobile number.
+- **Limit:** 4 reminders per book (`max-per-book`); then the member is on "Call these members". Extending a loan starts
+  the count again.
+- **Budget:** at most 100 SMS per run; nothing is sent below KES 20 balance; the preview shows the estimated cost.
+- **Provider:** Africa's Talking (Kenya), sandbox first. Every message is kept in `notifications` with its status.
 - "Show more" loads 25 rows at a time.
 
 ### Extend drawer
@@ -198,7 +212,7 @@ Existing tables: `book_titles`, `book_copies`. Migration drafted in `docs/db/don
 
 1. Backend and frontend stack (not decided in the design sessions).
 2. Real loan, limit and renewal rules; fines yes/no.
-3. Email and SMS/WhatsApp provider for invitations and reminders.
+3. ~~SMS provider~~ Africa's Talking (decided). Email provider for invitations and password reset: Gmail SMTP planned.
 4. The church's email domain (mockup uses example.com).
 5. Transparent PNG version of the logo.
 6. Pages not designed yet: Reservations, Settings, Donations list.

@@ -19,6 +19,10 @@ export class MemberEditComponent {
     setTimeout(() => this.host.nativeElement.querySelector<HTMLElement>(`#member-edit-${field}`)?.focus());
   }
 
+  protected checked(event: Event): boolean {
+    return (event.target as HTMLInputElement).checked;
+  }
+
   protected set(field: MemberField, target: WritableSignal<string>, event: Event): void {
     target.set((event.target as HTMLInputElement).value);
     this.form().clearError(field);

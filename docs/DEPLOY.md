@@ -63,6 +63,24 @@ Workers & Pages → Create → Pages → connect the portal repository.
 
 After the first deploy, set `APP_PORTAL_URL` on Render to the Pages address, so invitation links point at it.
 
+### SMS reminders (Africa's Talking)
+
+Migration 016 first. Then, on Render:
+
+| Name | Value |
+|---|---|
+| `APP_SMS_PROVIDER` | `log` (default: written to the log, nothing sent) or `africastalking` |
+| `APP_SMS_USERNAME` | `sandbox` while testing (messages appear only in the sandbox simulator, free); later the live app's username |
+| `APP_SMS_API_KEY` | the API key of that Africa's Talking app (a secret) |
+| `APP_SMS_SENDER_ID` | optional registered sender name, e.g. `IDC-LIBRARY`; empty uses the shared sender |
+| `APP_REMINDERS_ENABLED` | `true` turns on the Saturday 18:00 run. "Send reminders now" works either way. |
+| `APP_REMINDERS_MAX_SMS` | most SMS per run (default 100) |
+| `APP_REMINDERS_MIN_BALANCE` | send nothing below this balance, KES (default 20) |
+| `APP_REMINDERS_MAX_PER_BOOK` | reminders per book before the member goes on the call list (default 4) |
+
+Order: test with `sandbox` and the simulator; then create the live app, top up by M-Pesa, change
+`APP_SMS_USERNAME` and `APP_SMS_API_KEY`, and only then set `APP_REMINDERS_ENABLED=true`.
+
 ## 4. Monitoring (UptimeRobot)
 Add an HTTP monitor for `https://<portal>/idc-library/api/v1/health`, every 10 minutes. It alerts by email when the site is down.
 

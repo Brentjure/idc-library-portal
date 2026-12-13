@@ -5,6 +5,7 @@ import { map } from 'rxjs';
 import { AlertComponent } from '../../components/alert/alert.component';
 import { IconComponent } from '../../components/icon/icon.component';
 import { MemberLineComponent } from '../../components/member-line/member-line.component';
+import { RemindersPanelComponent } from './reminders-panel/reminders-panel.component';
 import { ToastService } from '../../components/toast/toast.service';
 import { errorMessage } from '../../core/api/api-client.service';
 import { LoansApi } from '../../core/api/loans.api';
@@ -31,7 +32,7 @@ interface ManualReminder {
  */
 @Component({
   selector: 'app-loans-page',
-  imports: [AlertComponent, IconComponent, MemberLineComponent],
+  imports: [AlertComponent, IconComponent, MemberLineComponent, RemindersPanelComponent],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './loans-page.component.html',
   styleUrl: './loans-page.component.css',
@@ -230,7 +231,7 @@ export class LoansPageComponent {
     }
   }
 
-  private async loadSummary(): Promise<void> {
+  protected async loadSummary(): Promise<void> {
     try {
       this.summary.set(await this.loansApi.summary());
     } catch {

@@ -38,6 +38,8 @@ export interface MemberDetail {
   donations: MemberDonation[];
   /** Borrowed, reserved or donated before: can be deactivated but not deleted. */
   hasHistory: boolean;
+  /** The member asked not to get SMS reminders. */
+  smsOptOut: boolean;
 }
 
 /** Corrections from the Members page. An empty phone or group clears it. */
@@ -45,6 +47,8 @@ export interface MemberUpdate {
   fullName: string;
   phone: string | null;
   group: string | null;
+  /** Edit only: true stops SMS reminders. */
+  smsOptOut?: boolean;
 }
 
 /** DELETED: gone for good. DEACTIVATED: history kept, can be reactivated. */

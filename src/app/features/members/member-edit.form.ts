@@ -13,9 +13,15 @@ export class MemberEditForm {
   readonly fullName = signal('');
   readonly phone = signal('');
   readonly group = signal('');
+  /** Edit only: send this member SMS reminders. */
+  readonly smsReminders = signal(true);
+  /** Editing an existing member (the SMS switch only applies then). */
+  readonly editing = signal(false);
   readonly errors = signal<Partial<Record<MemberField, string>>>({});
 
-  load(member: Member | null): void {
+  load(member: Member | null, smsOptOut = false): void {
+    this.editing.set(member !== null);
+    this.smsReminders.set(!smsOptOut);
     this.fullName.set(member?.fullName ?? '');
     // Shown as typed at the desk: +254 7xx becomes 07xx.
     this.phone.set(member?.phone ? localPhone(member.phone) : '');
@@ -58,6 +64,7 @@ export class MemberEditForm {
       fullName: this.fullName().trim().replace(/\s+/g, ' '),
       phone: this.phone().trim() || null,
       group: this.group().trim() || null,
+      ...(this.editing() ? { smsOptOut: !this.smsReminders() } : {}),
     };
   }
 }

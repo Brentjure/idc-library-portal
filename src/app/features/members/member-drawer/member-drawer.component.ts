@@ -97,7 +97,7 @@ export class MemberDrawerComponent {
   protected edit(): void {
     const detail = this.detail();
     if (!detail) return;
-    this.form.load(detail.member);
+    this.form.load(detail.member, detail.smsOptOut);
     this.mode.set('edit');
     setTimeout(() => this.editor()?.focus());
   }
