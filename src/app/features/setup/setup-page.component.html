@@ -1,13 +1,14 @@
 <div class="w-[min(440px,100%)]">
   <div class="mb-5 flex items-center justify-center gap-3">
-    <img src="logo.jpg" alt="IDC JKUAT logo" class="size-12 rounded-xl bg-white object-contain p-1 shadow-card" />
+    <img src="logo.jpg" alt="IDC JKUAT logo" class="size-12 rounded-xl bg-white object-contain p-1 shadow-card ring-[3px] ring-gold" />
     <div>
-      <b class="block font-display text-lg leading-tight">IDC JKUAT</b>
-      <small class="text-xs text-ink-2">Church Library</small>
+      <b class="block font-display text-lg leading-tight text-navy-deep">IDC JKUAT</b>
+      <small class="text-xs font-medium text-gold-ink">Church Library</small>
     </div>
   </div>
 
-  <div class="rounded-[20px] border border-line bg-surface px-[30px] py-8 shadow-card max-[480px]:px-5">
+  <div class="relative overflow-hidden rounded-[20px] border border-line bg-surface px-[30px] pt-9 pb-8 shadow-lift max-[480px]:px-5">
+    <span class="absolute inset-x-0 top-0 h-1.5 bg-linear-90 from-navy from-70% to-gold to-70%" aria-hidden="true"></span>
     @switch (state()) {
       @case ('loading') {
         <p class="m-0 text-center text-ink-3">Opening your invitation…</p>

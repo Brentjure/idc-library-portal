@@ -1,35 +1,53 @@
 @import 'tailwindcss';
 
-/* IDC JKUAT Library: light mode only, church yellow. Values from docs/HANDOFF.md §2. */
+/*
+ * IDC JKUAT Library: light mode only. Church yellow is the primary colour, navy (#000080) the secondary.
+ * Roles: gold = the main action and what is selected (primary buttons, active nav, picked chips);
+ * navy = structure and interaction (sidebar, drawer headers, focus, links, secondary buttons, avatars).
+ * Gold is too light for text on white, so text that should read as "gold" uses gold-ink.
+ * Neutrals lean slightly cool so the navy and the yellow both sit well on them.
+ */
 @theme {
-  --color-bg: #f6f6f3;
+  --color-bg: #f3f4f9;
   --color-surface: #ffffff;
-  --color-surface-2: #f8f7f2;
-  --color-line: #ecebe4;
-  --color-ink: #1f1d16;
-  --color-ink-2: #615d50;
-  --color-ink-3: #9a9585;
+  --color-surface-2: #f6f7fb;
+  --color-line: #e4e6ef;
+  --color-ink: #13142e;
+  --color-ink-2: #4c4f68;
+  --color-ink-3: #676a82; /* 5.2:1 on white, 4.7:1 on bg: small captions stay readable */
   --color-gold: #f5b700;
   --color-gold-deep: #c98f00;
   --color-gold-soft: #fff4cc;
+  --color-gold-ink: #7a5600; /* text on white or gold-soft, 6:1 and up */
   --color-on-gold: #2a2203;
+  --color-navy: #000080;
+  --color-navy-hover: #14149e;
+  --color-navy-deep: #000052;
+  --color-navy-soft: #ebebf8;
+  --color-navy-line: #d3d4ef;
+  --color-on-navy: #ffffff;
+  --color-navy-glow: #4f4fff; /* soft light in the corner of navy panels, always used faint and blurred */
   --color-good: #1e8e5a;
   --color-good-bg: #e5f5ec;
   --color-warn: #b86e00;
   --color-warn-bg: #fff1da;
   --color-bad: #c2412d;
   --color-bad-bg: #fce8e3;
-  /* Chart series, checked with the dataviz validator on white (contrast, colour-blind separation).
-     The brand yellow is too light for marks on white, so series 1 is a deeper gold. */
+  /* Chart series on white. The brand yellow is too light for marks, so series 1 is a deeper gold; series 2 is
+     the brand navy. Gold against blue keeps them apart for every common kind of colour blindness. */
   --color-chart-1: #b07d00;
-  --color-chart-2: #2e6db4;
+  --color-chart-2: #000080;
 
   --font-display: 'Bricolage Grotesque', 'Segoe UI', system-ui, sans-serif;
   --font-body: 'Figtree', 'Segoe UI', system-ui, sans-serif;
 
-  --shadow-card: 0 1px 2px rgb(30 28 20 / 0.04), 0 6px 20px -14px rgb(30 28 20 / 0.14);
-  --shadow-pop: 0 16px 32px -16px rgb(0 0 0 / 0.3);
-  --shadow-drawer: -24px 0 48px -24px rgb(0 0 0 / 0.35);
+  /* Shadows are tinted navy so they read as depth, not dirt. */
+  --shadow-card: 0 1px 2px rgb(0 0 60 / 0.04), 0 8px 24px -16px rgb(0 0 60 / 0.16);
+  --shadow-lift: 0 2px 4px rgb(0 0 60 / 0.05), 0 18px 36px -18px rgb(0 0 60 / 0.28);
+  --shadow-pop: 0 18px 40px -16px rgb(0 0 50 / 0.35);
+  --shadow-drawer: -28px 0 56px -24px rgb(0 0 50 / 0.4);
+  --shadow-gold: 0 8px 20px -10px rgb(201 143 0 / 0.75);
+  --shadow-navy: 0 10px 22px -12px rgb(0 0 128 / 0.7);
 
   /* Motion. All of it is switched off by the prefers-reduced-motion rule below. */
   --animate-rise: rise 0.45s cubic-bezier(0.2, 0.7, 0.2, 1) both; /* page cards arriving, staggered with animation-delay */
@@ -71,12 +89,38 @@ body {
   font-family: var(--font-body);
   font-size: 14px;
   line-height: 1.45;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
 }
 
+h1,
+h2,
+h3 {
+  letter-spacing: -0.012em;
+}
+
+/* Navy focus ring: 15:1 on white, visible on gold buttons too. Navy surfaces switch it to gold (.navy-panel). */
 :focus-visible {
-  outline: 2px solid var(--color-gold-deep);
+  outline: 2px solid var(--focus-ring, var(--color-navy));
   outline-offset: 2px;
   border-radius: 8px;
+}
+
+::selection {
+  background: var(--color-gold-soft);
+  color: var(--color-navy-deep);
+}
+
+/* Slim, navy-tinted scrollbars (tables, drawers, lists) */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: rgb(0 0 128 / 0.22) transparent;
+}
+
+input[type='checkbox'],
+input[type='radio'] {
+  accent-color: var(--color-navy);
 }
 
 .num {
@@ -147,36 +191,63 @@ body {
     @apply min-w-0 rounded-2xl border border-line bg-surface p-[18px] shadow-card;
   }
 
+  /* Navy surface (sidebar, drawer header, feature KPI): white text, and a gold focus ring because navy on navy
+     can't be seen. Keep these few: navy is the frame, gold is the action. */
+  .navy-panel {
+    @apply bg-linear-150 from-navy to-navy-deep text-on-navy [--focus-ring:var(--color-gold)];
+  }
+
+  /* Section heading inside a card, with a short gold bar in front */
+  .card-title {
+    @apply m-0 flex items-center gap-2.5 font-display text-base font-bold text-ink before:h-4 before:w-1 before:flex-none before:rounded-full before:bg-gold before:content-[''];
+  }
+
   .btn {
-    @apply inline-flex h-[42px] cursor-pointer items-center justify-center gap-2 rounded-xl border border-line bg-surface px-4 font-semibold whitespace-nowrap transition hover:border-gold-deep disabled:cursor-not-allowed disabled:opacity-45 disabled:hover:border-line;
+    @apply inline-flex h-[42px] cursor-pointer items-center justify-center gap-2 rounded-xl border border-line bg-surface px-4 font-semibold whitespace-nowrap text-ink shadow-[0_1px_2px_rgb(0_0_60/0.04)] transition duration-150 hover:border-navy-line hover:bg-navy-soft/40 hover:text-navy active:translate-y-px disabled:cursor-not-allowed disabled:opacity-45 disabled:hover:border-line disabled:hover:bg-surface disabled:hover:text-ink disabled:active:translate-y-0;
   }
   .btn-primary {
-    @apply border-gold bg-gold text-on-gold hover:border-gold hover:brightness-95 disabled:hover:brightness-100;
+    @apply border-gold bg-gold text-on-gold shadow-gold hover:border-gold hover:bg-gold hover:text-on-gold hover:brightness-[0.96] disabled:shadow-none disabled:hover:border-gold disabled:hover:bg-gold disabled:hover:text-on-gold disabled:hover:brightness-100;
+  }
+  /* Secondary emphasis: the second desk action next to a gold one (e.g. Return beside Borrow) */
+  .btn-navy {
+    @apply border-navy bg-navy text-on-navy shadow-navy hover:border-navy-hover hover:bg-navy-hover hover:text-on-navy disabled:shadow-none disabled:hover:border-navy disabled:hover:bg-navy disabled:hover:text-on-navy;
   }
   .btn-sm {
     @apply h-[34px] rounded-[10px] px-3 text-[12.5px];
   }
   .btn-edit {
-    @apply border-good-bg bg-good-bg text-good hover:border-good;
+    @apply border-good-bg bg-good-bg text-good hover:border-good hover:bg-good-bg hover:text-good;
   }
   .btn-danger {
-    @apply text-bad hover:border-bad-bg hover:bg-bad-bg;
+    @apply text-bad hover:border-bad-bg hover:bg-bad-bg hover:text-bad;
   }
 
   .link {
-    @apply cursor-pointer border-0 bg-transparent p-0 font-bold text-gold-deep hover:underline;
+    @apply cursor-pointer border-0 bg-transparent p-0 font-bold text-navy underline-offset-[3px] hover:underline;
   }
 
   .icon-btn {
-    @apply relative grid size-[42px] cursor-pointer place-items-center rounded-full border border-line bg-surface text-ink-2 hover:text-ink;
+    @apply relative grid size-[42px] cursor-pointer place-items-center rounded-full border border-line bg-surface text-ink-2 transition hover:border-navy-line hover:text-navy;
+  }
+
+  /* Search field with a leading icon: <label class="search-box"><app-icon name="search" /><input /></label>.
+     The input needs no classes of its own. */
+  .search-box {
+    @apply flex h-[38px] min-w-[220px] flex-1 items-center gap-2.5 rounded-[10px] border border-line bg-surface px-3 text-ink-3 transition focus-within:border-navy focus-within:text-navy focus-within:ring-[3px] focus-within:ring-navy-soft;
+  }
+  .search-box > input {
+    @apply w-full border-0 bg-transparent text-ink outline-none placeholder:text-ink-3;
   }
 
   /* Form fields */
   .field-label {
     @apply mb-1.5 block text-xs font-semibold text-ink-2;
   }
+  .req {
+    @apply ml-1 text-[11px] font-medium text-navy;
+  }
   .field-input {
-    @apply h-10 w-full rounded-[10px] border border-line bg-surface px-3 text-ink outline-none transition placeholder:text-ink-3 focus:border-gold-deep focus:ring-[3px] focus:ring-gold-soft disabled:bg-surface-2 disabled:text-ink-2 read-only:bg-surface-2 read-only:text-ink-2;
+    @apply h-10 w-full rounded-[10px] border border-line bg-surface px-3 text-ink outline-none transition placeholder:text-ink-3 hover:border-navy-line focus:border-navy focus:ring-[3px] focus:ring-navy-soft disabled:bg-surface-2 disabled:text-ink-2 read-only:bg-surface-2 read-only:text-ink-2;
   }
   .field-input.picked {
     @apply border-gold bg-gold-soft;
@@ -199,10 +270,10 @@ body {
     @apply flex rounded-[10px] border border-line bg-surface-2 p-[3px];
   }
   .seg > button {
-    @apply flex-1 cursor-pointer rounded-lg border-0 bg-transparent px-3 py-[5px] text-[12.5px] font-semibold whitespace-nowrap text-ink-2;
+    @apply flex-1 cursor-pointer rounded-lg border-0 bg-transparent px-3 py-[5px] text-[12.5px] font-semibold whitespace-nowrap text-ink-2 transition hover:text-navy;
   }
   .seg > button[aria-pressed='true'] {
-    @apply bg-surface text-ink shadow-card;
+    @apply bg-surface text-navy shadow-card;
   }
 
   /* Status pill with a dot */
@@ -219,12 +290,15 @@ body {
     @apply bg-bad-bg text-bad;
   }
   .pill-gold {
-    @apply bg-gold-soft text-gold-deep;
+    @apply bg-gold-soft text-gold-ink;
+  }
+  .pill-navy {
+    @apply bg-navy-soft text-navy;
   }
 
   /* Initials avatar */
   .avatar {
-    @apply grid size-[30px] flex-none place-items-center rounded-full bg-gold-soft text-[11px] font-bold text-gold-deep;
+    @apply grid size-[30px] flex-none place-items-center rounded-full bg-navy-soft text-[11px] font-bold text-navy ring-1 ring-navy-line;
   }
 
   /* Small coloured book spine */
@@ -237,12 +311,12 @@ body {
     @apply rounded-full border border-line bg-surface-2 px-2.5 py-[3px] text-xs text-ink-2;
   }
 
-  /* Small facts under a drawer title, e.g. "3 borrowed today" */
+  /* Small facts under a drawer title, e.g. "3 borrowed today". They sit on the navy drawer header. */
   .drawer-stat {
-    @apply rounded-full border border-line bg-surface px-2.5 py-[3px] text-[11.5px] text-ink-2;
+    @apply rounded-full border border-white/15 bg-white/10 px-2.5 py-[3px] text-[11.5px] text-white/80;
   }
   .drawer-stat b {
-    @apply text-ink;
+    @apply text-gold;
   }
 
   /* × button that removes a row (also closes drawers) */
@@ -255,13 +329,13 @@ body {
     @apply w-full border-collapse text-[13px];
   }
   .tbl th {
-    @apply border-b border-line bg-surface-2 p-2 text-left text-[11px] font-semibold tracking-[0.06em] whitespace-nowrap text-ink-3 uppercase first:rounded-l-lg last:rounded-r-lg;
+    @apply border-b border-line bg-navy-soft/60 p-2 text-left text-[11px] font-bold tracking-[0.07em] whitespace-nowrap text-navy/70 uppercase first:rounded-l-lg last:rounded-r-lg;
   }
   .tbl td {
     @apply border-b border-line px-2 py-3 align-middle;
   }
   .tbl tbody tr {
-    @apply hover:bg-surface-2;
+    @apply transition-colors hover:bg-navy-soft/35;
   }
   .tbl tbody tr:last-child td {
     @apply border-b-0;

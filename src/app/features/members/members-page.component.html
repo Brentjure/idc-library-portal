@@ -25,7 +25,7 @@
 <section class="card" aria-labelledby="members-heading">
   <div class="mb-3.5 flex items-start justify-between gap-3">
     <div>
-      <h2 id="members-heading" class="m-0 font-display text-base font-bold">Members</h2>
+      <h2 id="members-heading" class="card-title">Members</h2>
       <p class="mt-0.5 mb-0 text-[12.5px] text-ink-3">Everyone who borrows or donates. Click a member to see their books.</p>
     </div>
     @if (auth.can('members.manage')) {
@@ -34,11 +34,10 @@
   </div>
 
   <div class="mb-3 flex flex-wrap items-center gap-2.5">
-    <label class="flex h-[38px] min-w-[220px] flex-1 items-center gap-2.5 rounded-[10px] border border-line bg-surface px-3 text-ink-3 focus-within:border-gold-deep">
+    <label class="search-box">
       <app-icon name="search" [size]="16" />
       <span class="sr-only">Search members</span>
       <input
-        class="w-full border-0 bg-transparent text-ink outline-none"
         placeholder="Search by name or phone"
         autocomplete="off"
         [value]="query()"

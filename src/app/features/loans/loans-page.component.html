@@ -31,7 +31,7 @@
 <section class="card" aria-labelledby="register-heading">
   <div class="mb-3.5 flex flex-wrap items-start justify-between gap-3">
     <div>
-      <h2 id="register-heading" class="m-0 font-display text-base font-bold">Loans register</h2>
+      <h2 id="register-heading" class="card-title">Loans register</h2>
       <p class="mt-0.5 mb-0 text-[12.5px] text-ink-3">Every book borrowed, when it is due and when it came back</p>
     </div>
     <div class="flex flex-wrap gap-2">
@@ -44,13 +44,14 @@
     </div>
   </div>
 
-  <div class="-mt-1 mb-3.5 flex gap-1 overflow-x-auto border-b border-line" role="tablist" aria-label="Loans">
+  <!-- The base line is an inset shadow, not a border, so the tabs' underline can cover it without overflowing (which made the scroller show a scrollbar). -->
+  <div class="relative -mt-1 mb-3.5 flex gap-1 overflow-x-auto shadow-[inset_0_-1px_0_var(--color-line)]" role="tablist" aria-label="Loans">
     @for (t of tabs; track t.value) {
       @let count = tabCounts()[t.value];
       <button
         type="button"
         role="tab"
-        class="-mb-px flex cursor-pointer items-center gap-2 border-0 border-b-[2.5px] bg-transparent px-3.5 py-2.5 text-[13.5px] font-semibold whitespace-nowrap"
+        class="flex cursor-pointer items-center gap-2 border-0 border-b-[2.5px] bg-transparent px-3.5 py-2.5 text-[13.5px] font-semibold whitespace-nowrap"
         [class]="tab() === t.value ? 'border-gold text-ink' : 'border-transparent text-ink-2'"
         [attr.aria-selected]="tab() === t.value"
         (click)="selectTab(t.value)"
@@ -67,11 +68,10 @@
   </div>
 
   <div class="mb-3 flex flex-wrap items-center gap-2.5">
-    <label class="flex h-[38px] min-w-[220px] flex-1 items-center gap-2.5 rounded-[10px] border border-line bg-surface px-3 text-ink-3 focus-within:border-gold-deep">
+    <label class="search-box">
       <app-icon name="search" [size]="16" />
       <span class="sr-only">Search loans</span>
       <input
-        class="w-full border-0 bg-transparent text-ink outline-none"
         placeholder="Search member, phone, book or code"
         autocomplete="off"
         [value]="searchText()"

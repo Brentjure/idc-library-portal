@@ -3,7 +3,7 @@ import { initials } from '../../utils/format';
 
 /**
  * A person on one line: initials avatar, name, and a smaller line under it.
- * Anything placed inside appears at the right end.
+ * Anything placed inside appears at the right end. `inverse` is for navy surfaces: gold avatar, light text.
  *
  *   <app-member-line [name]="m.fullName" [subtitle]="phone">2 on loan</app-member-line>
  */
@@ -16,6 +16,7 @@ import { initials } from '../../utils/format';
 export class MemberLineComponent {
   readonly name = input.required<string>();
   readonly subtitle = input('');
+  readonly inverse = input(false);
 
   protected readonly initials = computed(() => initials(this.name()));
 }

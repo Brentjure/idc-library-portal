@@ -1,9 +1,7 @@
 <section class="card" aria-labelledby="reminders-heading">
   <div class="flex flex-wrap items-start justify-between gap-3">
     <div class="min-w-0">
-      <h2 id="reminders-heading" class="m-0 flex items-center gap-2 font-display text-base font-bold">
-        <app-icon name="phone" [size]="16" />SMS reminders
-      </h2>
+      <h2 id="reminders-heading" class="card-title">SMS reminders</h2>
       <p class="mt-0.5 mb-0 text-[12.5px] text-ink-3">{{ schedule() }}</p>
     </div>
     @if (canSend() && overview(); as o) {

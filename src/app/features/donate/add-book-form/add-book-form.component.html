@@ -113,6 +113,6 @@
   <p class="err-msg">{{ error() }}</p>
 }
 
-<button type="button" class="btn border-dashed border-gold-deep text-gold-deep enabled:hover:bg-gold-soft" [disabled]="!canAdd()" (click)="add()">
+<button type="button" class="btn border-dashed border-navy/40 text-navy enabled:hover:border-navy enabled:hover:bg-navy-soft" [disabled]="!canAdd()" (click)="add()">
   + Add to {{ isPurchase() ? 'this batch' : 'donation' }}
 </button>

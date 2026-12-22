@@ -61,7 +61,7 @@
     (dragleave)="dragOver.set(false)"
     (drop)="onDrop($event)"
   >
-    <app-icon name="upload" [size]="26" class="text-gold-deep" />
+    <app-icon name="upload" [size]="26" class="text-navy" />
     <b class="text-[13.5px] text-ink">Drop the Excel file here, or click to choose</b>
     <small class="text-xs text-ink-3">.xlsx, .xls or .csv · one row per title</small>
     <input id="donate-file" type="file" accept=".xlsx,.xls,.csv" hidden (change)="onFileChosen($event)" />

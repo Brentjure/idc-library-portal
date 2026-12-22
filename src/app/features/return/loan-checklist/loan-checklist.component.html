@@ -4,7 +4,7 @@
     @let due = dueState(loan.dueDate);
     <li class="item" [class.ticked]="!!condition" [class.late]="due.late">
       <label class="flex cursor-pointer items-center gap-2.5 px-3 py-2.5">
-        <input type="checkbox" class="m-0 size-[18px] flex-none accent-gold-deep" [checked]="!!condition" (change)="toggled.emit(loan)" />
+        <input type="checkbox" class="m-0 size-[18px] flex-none accent-navy" [checked]="!!condition" (change)="toggled.emit(loan)" />
         <app-book-line [title]="loan.title" [subtitle]="loan.bookCode + ' · borrowed ' + formatDayMonth(loan.borrowedAt)">
           <span class="pill" [class]="due.pillClass">{{ due.text }}</span>
         </app-book-line>

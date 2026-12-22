@@ -28,7 +28,7 @@
 <section class="card" aria-labelledby="catalogue-heading">
   <div class="mb-3.5 flex items-start justify-between gap-3">
     <div>
-      <h2 id="catalogue-heading" class="m-0 font-display text-base font-bold">Catalogue</h2>
+      <h2 id="catalogue-heading" class="card-title">Catalogue</h2>
       <p class="mt-0.5 mb-0 text-[12.5px] text-ink-3">Click a book to see its details and every copy</p>
     </div>
     @if (auth.can('donations.record')) {
@@ -37,11 +37,10 @@
   </div>
 
   <div class="mb-3 flex flex-wrap items-center gap-2.5">
-    <label class="flex h-[38px] min-w-[220px] flex-1 items-center gap-2.5 rounded-[10px] border border-line bg-surface px-3 text-ink-3 focus-within:border-gold-deep">
+    <label class="search-box">
       <app-icon name="search" [size]="16" />
       <span class="sr-only">Search the catalogue</span>
       <input
-        class="w-full border-0 bg-transparent text-ink outline-none"
         placeholder="Search title, author, ISBN or book code"
         autocomplete="off"
         [value]="query()"
@@ -115,7 +114,7 @@
               >
                 <span class="mini-cover" [style.background]="row.color" aria-hidden="true"></span>
                 <span>
-                  <b class="block text-[13.5px] leading-tight font-semibold group-hover:text-gold-deep group-hover:underline group-hover:underline-offset-[3px]">{{ e.title }}</b>
+                  <b class="block text-[13.5px] leading-tight font-semibold group-hover:text-navy group-hover:underline group-hover:underline-offset-[3px]">{{ e.title }}</b>
                   <small class="text-[11.5px] text-ink-3">{{ e.author }}@if (e.publicationYear) { · {{ e.publicationYear }}}</small>
                 </span>
               </button>

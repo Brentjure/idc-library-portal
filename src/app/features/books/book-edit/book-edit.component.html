@@ -10,7 +10,7 @@
 
 <form class="flex flex-col gap-3.5" novalidate (submit)="$event.preventDefault(); submitted.emit()">
   <div>
-    <label class="field-label" for="book-edit-title">Title <span class="ml-1 text-[11px] font-medium text-gold-deep">required</span></label>
+    <label class="field-label" for="book-edit-title">Title <span class="req">required</span></label>
     <input
       id="book-edit-title"
       class="field-input"
@@ -28,7 +28,7 @@
   </div>
 
   <div>
-    <label class="field-label" for="book-edit-author">Author <span class="ml-1 text-[11px] font-medium text-gold-deep">required</span></label>
+    <label class="field-label" for="book-edit-author">Author <span class="req">required</span></label>
     <input
       id="book-edit-author"
       class="field-input"

@@ -54,7 +54,7 @@
   <section class="card" aria-labelledby="activity-heading">
     <div class="mb-3 flex items-start justify-between gap-3">
       <div>
-        <h2 id="activity-heading" class="m-0 font-display text-base font-bold">Borrowing activity</h2>
+        <h2 id="activity-heading" class="card-title">Borrowing activity</h2>
         <p class="mt-0.5 mb-0 text-[12.5px] text-ink-3">Books lent and returned each {{ unitWord() }}</p>
       </div>
       <ng-container *ngTemplateOutlet="downloadButton; context: { $implicit: 'activity' }" />
@@ -66,7 +66,7 @@
     <section class="card" aria-labelledby="popular-heading">
       <div class="mb-3.5 flex items-start justify-between gap-3">
         <div>
-          <h2 id="popular-heading" class="m-0 font-display text-base font-bold">Most borrowed</h2>
+          <h2 id="popular-heading" class="card-title">Most borrowed</h2>
           <p class="mt-0.5 mb-0 text-[12.5px] text-ink-3">Loans per title, top 10</p>
         </div>
         <ng-container *ngTemplateOutlet="downloadButton; context: { $implicit: 'popular' }" />
@@ -77,7 +77,7 @@
     <section class="card" aria-labelledby="category-heading">
       <div class="mb-3.5 flex items-start justify-between gap-3">
         <div>
-          <h2 id="category-heading" class="m-0 font-display text-base font-bold">Loans by category</h2>
+          <h2 id="category-heading" class="card-title">Loans by category</h2>
           <p class="mt-0.5 mb-0 text-[12.5px] text-ink-3">What people read</p>
         </div>
         <ng-container *ngTemplateOutlet="downloadButton; context: { $implicit: 'categories' }" />
@@ -89,7 +89,7 @@
   <section class="card" aria-labelledby="unused-heading">
     <div class="mb-3.5 flex items-start justify-between gap-3">
       <div>
-        <h2 id="unused-heading" class="m-0 font-display text-base font-bold">
+        <h2 id="unused-heading" class="card-title">
           Not borrowed in this period <span class="text-ink-3 tabular-nums">({{ r.unused.total }})</span>
         </h2>
         <p class="mt-0.5 mb-0 text-[12.5px] text-ink-3">On the shelf but nobody took them: worth displaying, or giving away</p>
@@ -126,7 +126,7 @@
     <section class="card" aria-labelledby="donations-heading">
       <div class="mb-3.5 flex items-start justify-between gap-3">
         <div>
-          <h2 id="donations-heading" class="m-0 font-display text-base font-bold">Books received</h2>
+          <h2 id="donations-heading" class="card-title">Books received</h2>
           <p class="mt-0.5 mb-0 text-[12.5px] text-ink-3">
             {{ plural(r.activity.copiesDonated, 'copy', 'copies') }} donated, {{ plural(r.activity.copiesPurchased, 'copy', 'copies') }} bought
           </p>
@@ -153,7 +153,7 @@
     <section class="card" aria-labelledby="donors-heading">
       <div class="mb-3.5 flex items-start justify-between gap-3">
         <div>
-          <h2 id="donors-heading" class="m-0 font-display text-base font-bold">Top donors</h2>
+          <h2 id="donors-heading" class="card-title">Top donors</h2>
           <p class="mt-0.5 mb-0 text-[12.5px] text-ink-3">Copies given. Anonymous gifts aren’t listed.</p>
         </div>
         <ng-container *ngTemplateOutlet="downloadButton; context: { $implicit: 'donors' }" />
@@ -165,7 +165,7 @@
   <section class="card" aria-labelledby="borrowers-heading">
     <div class="mb-3.5 flex items-start justify-between gap-3">
       <div>
-        <h2 id="borrowers-heading" class="m-0 font-display text-base font-bold">Most active borrowers</h2>
+        <h2 id="borrowers-heading" class="card-title">Most active borrowers</h2>
         <p class="mt-0.5 mb-0 text-[12.5px] text-ink-3">Loans per member, top 10. This names people: share it with care.</p>
       </div>
       <ng-container *ngTemplateOutlet="downloadButton; context: { $implicit: 'borrowers' }" />

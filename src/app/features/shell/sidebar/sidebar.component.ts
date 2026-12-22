@@ -48,6 +48,7 @@ export class SidebarComponent {
     })),
   );
   protected readonly overdue = computed(() => this.summary.summary()?.overdue ?? 0);
+  protected readonly userName = computed(() => this.auth.user()?.name ?? '');
   protected readonly roleLabel = computed(() => {
     const role = this.auth.user()?.roles[0];
     return role ? (ROLE_LABELS[role] ?? role) : '';

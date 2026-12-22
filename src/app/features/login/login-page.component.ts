@@ -7,20 +7,21 @@ import { errorMessage } from '../../core/api/api-client.service';
 import { AuthService } from '../../core/auth/auth.service';
 import { sessionEndedMessage } from '../../utils/session-timing';
 
-/** Book spines drawn at the bottom of the yellow panel: [colour, height in px]. */
+/** Book spines drawn at the bottom of the navy panel: [colour, height in px]. Light enough to stand out on navy. */
 const SHELF: [string, number][] = [
-  ['#7A4B1E', 88], ['#3F5A4A', 72], ['#8A6A1A', 96], ['#3E6A8A', 80], ['#5B4A2E', 92], ['#A0522D', 70],
-  ['#2F6B6B', 86], ['#8B2F3A', 78], ['#3B4F6B', 94], ['#4F3A2A', 74], ['#6B3A2F', 90], ['#3A4A2F', 82],
+  ['#F5B700', 88], ['#E8DCC0', 72], ['#C0533A', 96], ['#5E8FC9', 80], ['#FFD966', 92], ['#3E9C8A', 70],
+  ['#F2EBDD', 86], ['#D9822B', 78], ['#8FA8D6', 94], ['#F5B700', 74], ['#B5473E', 90], ['#DCCB9C', 82],
 ];
 
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
-/** Staff sign-in: yellow brand panel on the left, sign-in card on the right. */
+/** Staff sign-in: navy brand panel on the left, sign-in card on the right. */
 @Component({
   selector: 'app-login-page',
   imports: [IconComponent, AlertComponent, TurnstileComponent],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './login-page.component.html',
+  styleUrl: './login-page.component.css',
   host: { class: 'grid min-h-dvh bg-bg min-[861px]:grid-cols-[minmax(0,5fr)_minmax(0,6fr)]' },
 })
 export class LoginPageComponent {

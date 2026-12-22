@@ -13,7 +13,7 @@ import { IconName } from '../icon/icons';
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     @if (icon(); as name) {
-      <app-icon [name]="name" [size]="34" [stroke]="1.6" class="text-gold-deep opacity-80" />
+      <app-icon [name]="name" [size]="34" [stroke]="1.6" class="text-navy/40" />
     }
     <ng-content />
   `,

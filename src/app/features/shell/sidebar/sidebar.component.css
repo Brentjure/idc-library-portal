@@ -1,23 +1,78 @@
-@reference "../../../../styles.css";
+/* Plain CSS with the theme variables (not @apply), which keeps this file inside its size budget. */
 
 :host {
   display: contents;
 }
 
+/* .navy-panel (text colour, gold focus ring) with its own background: a soft light at the top, a faint blue glow
+   at the bottom behind the verse. */
+.side {
+  background:
+    radial-gradient(120% 40% at 0% 0%, rgb(255 255 255 / 0.09), transparent 60%),
+    radial-gradient(90% 30% at 50% 100%, color-mix(in srgb, var(--color-navy-glow) 22%, transparent), transparent 70%),
+    linear-gradient(180deg, var(--color-navy) 0%, var(--color-navy-deep) 100%);
+}
+
 .nav-item {
-  @apply flex w-full min-w-0 cursor-pointer items-center gap-3 rounded-[10px] border-0 bg-transparent px-3 py-2 text-left font-medium whitespace-nowrap text-ink-2 no-underline hover:bg-surface-2 hover:text-ink;
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  min-width: 0;
+  padding: 8px 12px;
+  border: 0;
+  border-radius: 10px;
+  background: transparent;
+  color: rgb(255 255 255 / 0.7);
+  font-weight: 500;
+  text-align: left;
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+  transition:
+    background-color 150ms,
+    color 150ms;
 }
-.nav-item.active {
-  @apply bg-gold font-semibold text-on-gold hover:bg-gold hover:text-on-gold;
+.nav-item:hover {
+  background: rgb(255 255 255 / 0.08);
+  color: #fff;
 }
-.nav-item.soon {
-  @apply cursor-default text-ink-3 hover:bg-transparent hover:text-ink-3;
+.nav-item.active,
+.nav-item.active:hover {
+  background: var(--color-gold);
+  color: var(--color-on-gold);
+  font-weight: 600;
+  box-shadow: 0 8px 20px -10px rgb(245 183 0 / 0.9);
+}
+.nav-item.soon,
+.nav-item.soon:hover {
+  background: transparent;
+  color: rgb(255 255 255 / 0.5);
+  cursor: default;
 }
 .nav-item .count {
-  @apply ml-auto rounded-full bg-bad-bg px-2 py-px text-[11px] font-bold text-bad;
+  margin-left: auto;
+  padding: 1px 8px;
+  border-radius: 999px;
+  background: var(--color-bad);
+  color: #fff;
+  font-size: 11px;
+  font-weight: 700;
+}
+.nav-item.active .count {
+  background: var(--color-navy);
 }
 .nav-item .soon-tag {
-  @apply ml-auto rounded-full bg-surface-2 px-1.5 text-[9.5px] font-semibold tracking-wide text-ink-3 uppercase;
+  margin-left: auto;
+  padding: 0 6px;
+  border-radius: 999px;
+  background: rgb(255 255 255 / 0.1);
+  color: rgb(255 255 255 / 0.55);
+  font-size: 9.5px;
+  font-weight: 600;
+  letter-spacing: 0.025em;
+  text-transform: uppercase;
 }
 
 /* Slim (icons only) on desktop */
@@ -38,6 +93,19 @@
   .side.slim .me {
     justify-content: center;
     border: 0;
+    background: none;
+  }
+  /* The overdue count becomes a dot on the icon */
+  .side.slim .nav-item > .count {
+    display: block;
+    position: absolute;
+    top: 6px;
+    right: 10px;
+    width: 8px;
+    height: 8px;
+    padding: 0;
+    font-size: 0;
+    box-shadow: 0 0 0 2px var(--color-navy);
   }
 }
 

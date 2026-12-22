@@ -1,7 +1,6 @@
 import { ChangeDetectionStrategy, Component, OnDestroy, computed, inject, output, signal } from '@angular/core';
 import { AlertComponent } from '../../../components/alert/alert.component';
 import { ConfirmDialogComponent } from '../../../components/confirm-dialog/confirm-dialog.component';
-import { IconComponent } from '../../../components/icon/icon.component';
 import { ToastService } from '../../../components/toast/toast.service';
 import { errorMessage } from '../../../core/api/api-client.service';
 import { RemindersApi } from '../../../core/api/reminders.api';
@@ -20,7 +19,7 @@ const POLL_LIMIT = 90;
  */
 @Component({
   selector: 'app-reminders-panel',
-  imports: [AlertComponent, ConfirmDialogComponent, IconComponent],
+  imports: [AlertComponent, ConfirmDialogComponent],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './reminders-panel.component.html',
 })

@@ -7,7 +7,7 @@ const COUNT_MS = 700;
 
 /**
  * A headline number with a label, e.g. "Borrowed Now · 6 · Books out".
- * `highlight` gives it the soft gold background; `alert` shows the number in red when above zero.
+ * `highlight` makes it the navy feature card; `alert` shows the number in red when above zero.
  * The number counts up when it first loads (unless `countUp` is off) and pulses when it changes later. Both are
  * skipped with reduced motion.
  */
@@ -17,10 +17,10 @@ const COUNT_MS = 700;
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './kpi-card.component.html',
   host: {
-    class: 'card flex flex-col gap-2.5 px-4 py-3.5',
-    '[class.bg-linear-140]': 'highlight()',
-    '[class.from-gold-soft]': 'highlight()',
-    '[class.to-surface]': 'highlight()',
+    class: 'card relative flex flex-col gap-3 overflow-hidden px-4 py-4',
+    '[class.navy-panel]': 'highlight()',
+    '[class.border-navy]': 'highlight()',
+    '[class.shadow-navy]': 'highlight()',
   },
 })
 export class KpiCardComponent {

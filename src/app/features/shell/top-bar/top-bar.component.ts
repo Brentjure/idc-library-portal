@@ -10,7 +10,7 @@ import { DeskService } from '../../desk/desk.service';
   imports: [IconComponent],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './top-bar.component.html',
-  host: { class: 'flex flex-wrap items-center gap-3 border-b border-line pb-4' },
+  host: { class: 'flex flex-wrap items-center gap-3 border-b border-line pb-[18px]' },
 })
 export class TopBarComponent {
   protected readonly auth = inject(AuthService);

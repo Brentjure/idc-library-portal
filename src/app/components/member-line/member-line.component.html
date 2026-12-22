@@ -1,8 +1,8 @@
-<span class="avatar">{{ initials() }}</span>
+<span class="avatar" [class.bg-gold]="inverse()" [class.text-on-gold]="inverse()" [class.ring-0]="inverse()">{{ initials() }}</span>
 <span class="min-w-0 flex-1">
-  <b class="block text-[13px] leading-tight font-semibold">{{ name() }}</b>
+  <b class="block text-[13px] leading-tight font-semibold" [class.text-on-navy]="inverse()">{{ name() }}</b>
   @if (subtitle()) {
-    <small class="text-[11.5px] text-ink-3">{{ subtitle() }}</small>
+    <small class="text-[11.5px]" [class.text-ink-3]="!inverse()" [class.text-white/65]="inverse()">{{ subtitle() }}</small>
   }
 </span>
 <ng-content />

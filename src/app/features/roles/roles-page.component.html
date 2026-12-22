@@ -9,7 +9,7 @@
 
 <div class="grid items-start gap-[18px] min-[901px]:grid-cols-[minmax(0,280px)_minmax(0,1fr)]">
   <section class="card p-3" aria-labelledby="roles-heading">
-    <h2 id="roles-heading" class="m-0 mb-2 px-1.5 font-display text-base font-bold">Roles</h2>
+    <h2 id="roles-heading" class="card-title mb-2 px-1.5">Roles</h2>
     @if (loading()) {
       <p class="m-0 px-1.5 text-[13px] text-ink-3">Loading…</p>
     }
@@ -84,7 +84,7 @@
               >
                 <input
                   type="checkbox"
-                  class="mt-0.5 size-4 flex-none accent-gold-deep"
+                  class="mt-0.5 size-4 flex-none accent-navy"
                   [id]="'perm-' + p.id"
                   [checked]="form.isOn(p.id)"
                   [disabled]="form.locked()"

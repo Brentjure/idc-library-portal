@@ -68,14 +68,14 @@
 
     <form class="flex flex-col gap-3.5" novalidate (submit)="$event.preventDefault(); save()">
       <div>
-        <label class="field-label" for="user-edit-name">Full name <span class="ml-1 text-[11px] font-medium text-gold-deep">required</span></label>
+        <label class="field-label" for="user-edit-name">Full name <span class="req">required</span></label>
         <input id="user-edit-name" class="field-input" maxlength="150" autocomplete="off" [class.invalid]="!!errors.name" [value]="f.name()" (input)="setText('name', $event)" />
         @if (errors.name) {
           <p class="err-msg">{{ errors.name }}</p>
         }
       </div>
       <div>
-        <label class="field-label" for="user-edit-email">Email <span class="ml-1 text-[11px] font-medium text-gold-deep">required</span></label>
+        <label class="field-label" for="user-edit-email">Email <span class="req">required</span></label>
         <input
           id="user-edit-email"
           class="field-input"
@@ -123,7 +123,7 @@
               <input
                 type="radio"
                 name="user-role"
-                class="mt-0.5 size-4 accent-gold-deep"
+                class="mt-0.5 size-4 accent-navy"
                 [id]="'user-edit-roleId-' + card.role.id"
                 [checked]="f.roleId() === card.role.id"
                 [disabled]="card.locked"

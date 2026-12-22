@@ -5,5 +5,5 @@
   @apply rounded-[5px] border border-line bg-surface-2 px-1.5 py-px text-[10.5px] font-semibold text-ink-2;
 }
 .tag.new {
-  @apply border-transparent bg-gold-soft text-gold-deep;
+  @apply border-transparent bg-gold-soft text-gold-ink;
 }

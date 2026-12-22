@@ -2,7 +2,7 @@
 @let errors = f.errors();
 <form class="flex flex-col gap-3.5" novalidate (submit)="$event.preventDefault(); submitted.emit()">
   <div>
-    <label class="field-label" for="member-edit-fullName">Full name <span class="ml-1 text-[11px] font-medium text-gold-deep">required</span></label>
+    <label class="field-label" for="member-edit-fullName">Full name <span class="req">required</span></label>
     <input
       id="member-edit-fullName"
       class="field-input"
@@ -62,7 +62,7 @@
 
   @if (f.editing()) {
     <label class="flex cursor-pointer items-start gap-2.5 text-[13px] text-ink-2">
-      <input type="checkbox" class="mt-0.5 size-[18px] flex-none accent-gold-deep" [checked]="f.smsReminders()" (change)="f.smsReminders.set(checked($event))" />
+      <input type="checkbox" class="mt-0.5 size-[18px] flex-none accent-navy" [checked]="f.smsReminders()" (change)="f.smsReminders.set(checked($event))" />
       <span>
         Send SMS reminders
         <small class="block text-[11.5px] text-ink-3">For overdue books and books due on Sunday. Untick if the member asked not to get them.</small>
